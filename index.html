@@ -1,0 +1,217 @@
+import React, { useState } from 'react';
+import { Leaf, Heart, BookOpen, Stars, Users, Activity, Sun } from 'lucide-react';
+
+const FlowerOfNewWorld = () => {
+  const [activePetal, setActivePetal] = useState(null);
+
+  const petals = [
+    {
+      id: 1,
+      title: "Sabedoria",
+      icon: <BookOpen className="w-6 h-6" />,
+      shortDesc: "Conhecimento Vivo",
+      description: "Conhecimento vivo, discernimento, integração entre ciência, filosofia e tradição.",
+      color: "bg-amber-100",
+      textColor: "text-amber-800",
+      borderColor: "border-amber-200",
+      hoverColor: "hover:bg-amber-200"
+    },
+    {
+      id: 2,
+      title: "Autoconhecimento",
+      icon: <UserIcon />,
+      shortDesc: "Caminho Interior",
+      description: "Caminho interior, consciência de si, individuação e verdade pessoal.",
+      color: "bg-indigo-100",
+      textColor: "text-indigo-800",
+      borderColor: "border-indigo-200",
+      hoverColor: "hover:bg-indigo-200"
+    },
+    {
+      id: 3,
+      title: "Espiritualidade",
+      icon: <Stars className="w-6 h-6" />,
+      shortDesc: "Alma e Sagrado",
+      description: "Relação com o Transcendente, sentido, alma e sagrado cotidiano.",
+      color: "bg-violet-100",
+      textColor: "text-violet-800",
+      borderColor: "border-violet-200",
+      hoverColor: "hover:bg-violet-200"
+    },
+    {
+      id: 4,
+      title: "Virtudes & Saúde",
+      icon: <Activity className="w-6 h-6" />,
+      shortDesc: "Pétala Ética-Vital",
+      description: "Vida boa encarnada: caráter, cuidado do corpo, equilíbrio emocional.",
+      color: "bg-emerald-100",
+      textColor: "text-emerald-800",
+      borderColor: "border-emerald-200",
+      hoverColor: "hover:bg-emerald-200"
+    },
+    {
+      id: 5,
+      title: "Ecologia & Cultura",
+      icon: <Leaf className="w-6 h-6" />,
+      shortDesc: "Pétala Civilizatória",
+      description: "Beleza, arte, cultura, relação justa com a Terra e com o coletivo.",
+      color: "bg-rose-100",
+      textColor: "text-rose-800",
+      borderColor: "border-rose-200",
+      hoverColor: "hover:bg-rose-200"
+    }
+  ];
+
+  // Helper for custom SVG paths for petals
+  const getPetalRotation = (index, total) => {
+    return (index * (360 / total)) - 90; // Start from top
+  };
+
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-800 font-sans selection:bg-stone-200 flex flex-col items-center py-12 px-4 relative overflow-hidden">
+      
+      {/* Background decoration */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none">
+        <div className="absolute top-10 left-10 w-64 h-64 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div className="absolute top-10 right-10 w-64 h-64 bg-rose-100 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-10 left-20 w-64 h-64 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+      </div>
+
+      {/* Header */}
+      <header className="text-center mb-12 z-10">
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <Sun className="w-5 h-5 text-amber-500" />
+          <span className="uppercase tracking-widest text-xs font-semibold text-stone-500">Fundação Novo Mundo</span>
+        </div>
+        <h1 className="text-4xl md:text-5xl font-serif text-stone-800 mb-4">A Flor do Novo Mundo</h1>
+        <p className="text-stone-600 max-w-lg mx-auto italic">
+          Um mapa para a integração do ser e da civilização.
+        </p>
+      </header>
+
+      {/* Main Interactive Area */}
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-12 w-full max-w-6xl z-10">
+        
+        {/* Flower Visualization */}
+        <div className="relative w-80 h-80 md:w-96 md:h-96 flex-shrink-0">
+          
+          {/* Core (Center) */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 w-32 h-32 bg-white rounded-full shadow-lg border-2 border-stone-100 flex flex-col items-center justify-center text-center p-2">
+            <div className="font-serif text-stone-800 text-sm font-medium leading-tight space-y-0.5">
+              <div>VERDADE</div>
+              <div className="w-4 h-px bg-stone-300 mx-auto"></div>
+              <div>BEM</div>
+              <div className="w-4 h-px bg-stone-300 mx-auto"></div>
+              <div>BELO</div>
+            </div>
+          </div>
+
+          {/* Petals */}
+          {petals.map((petal, index) => {
+            const rotation = getPetalRotation(index, petals.length);
+            const isActive = activePetal === petal.id;
+            
+            return (
+              <div
+                key={petal.id}
+                className={`absolute top-1/2 left-1/2 w-32 h-64 origin-bottom cursor-pointer transition-all duration-500 ease-out group`}
+                style={{
+                  transform: `translate(-50%, -100%) rotate(${rotation}deg) ${isActive ? 'scale(1.15) translateY(-10px)' : 'scale(1)'}`,
+                  zIndex: isActive ? 10 : 5
+                }}
+                onClick={() => setActivePetal(isActive ? null : petal.id)}
+              >
+                {/* Petal Shape */}
+                <div className={`w-full h-full rounded-t-full border-2 ${isActive ? 'border-white shadow-xl' : 'border-white/50 shadow-sm'} ${petal.color} ${petal.hoverColor} transition-colors duration-300 relative overflow-hidden flex flex-col items-center justify-start pt-8`}>
+                   {/* Icon inside petal (rotated back to be upright-ish visually, or kept abstract) */}
+                   <div 
+                     className={`transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'}`}
+                     style={{ transform: `rotate(${-rotation}deg)` }}
+                   >
+                     <div className={`p-2 rounded-full bg-white/60 backdrop-blur-sm ${petal.textColor}`}>
+                        {petal.icon}
+                     </div>
+                   </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Info Card / Explainer */}
+        <div className="w-full max-w-md min-h-[250px] relative">
+            <div className={`bg-white rounded-2xl shadow-xl border border-stone-100 p-8 transition-all duration-500 ${activePetal ? 'opacity-100 translate-y-0' : 'opacity-80 translate-y-4'}`}>
+              
+              {activePetal ? (
+                <>
+                  <div className={`inline-flex items-center justify-center p-3 rounded-xl ${petals[activePetal-1].color} ${petals[activePetal-1].textColor} mb-4`}>
+                    {petals[activePetal-1].icon}
+                  </div>
+                  <h2 className="text-2xl font-serif text-stone-800 mb-2">{petals[activePetal-1].title}</h2>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-500 mb-4">{petals[activePetal-1].shortDesc}</h3>
+                  <p className="text-stone-600 leading-relaxed text-lg">
+                    {petals[activePetal-1].description}
+                  </p>
+                </>
+              ) : (
+                <div className="h-full flex flex-col items-center justify-center text-center py-8">
+                  <div className="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center text-stone-400 mb-4 animate-pulse">
+                    <Heart className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-serif text-stone-700 mb-2">Explore a Mandala</h3>
+                  <p className="text-stone-500">
+                    Clique em uma pétala para revelar os princípios da Fundação Novo Mundo.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Connecting Line (Decorative) */}
+            <div className="hidden lg:block absolute top-1/2 -left-12 w-12 h-px border-t-2 border-dashed border-stone-300"></div>
+        </div>
+
+      </div>
+
+      {/* Footer / List View for very small screens or accessibility */}
+      <div className="mt-16 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4">
+        {petals.map((petal) => (
+           <div key={petal.id} 
+                onClick={() => setActivePetal(petal.id)}
+                className={`p-4 rounded-lg border cursor-pointer transition-all ${activePetal === petal.id ? 'bg-white border-stone-300 shadow-md ring-1 ring-stone-200' : 'bg-transparent border-stone-200 hover:bg-white/50'}`}>
+              <div className="flex items-center gap-3">
+                 <div className={`p-2 rounded-full ${petal.color} ${petal.textColor}`}>
+                    {React.cloneElement(petal.icon, { className: "w-4 h-4" })}
+                 </div>
+                 <div>
+                    <h4 className="font-serif font-medium text-stone-800">{petal.title}</h4>
+                    <p className="text-xs text-stone-500">{petal.shortDesc}</p>
+                 </div>
+              </div>
+           </div>
+        ))}
+      </div>
+
+    </div>
+  );
+};
+
+// Simple User Icon component since lucide-react User might have different variants
+const UserIcon = () => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="24" 
+    height="24" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className="w-6 h-6"
+  >
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+export default FlowerOfNewWorld;
